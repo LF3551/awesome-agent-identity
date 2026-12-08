@@ -2,6 +2,7 @@
 //   _site/index.html    start-here cards, the standards tracker and every entry, pre-rendered
 //   _site/entries.json  the open dataset, _site/sitemap.xml, app.js, style.css
 // Names and descriptions come from the README, GitHub and the IETF Datatracker: everything is escaped.
+import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -102,6 +103,11 @@ function tracker(drafts, now) {
   </table>`;
 }
 
+// Asset URLs carry a hash of their content, so a CDN never serves an old (or cached 404) copy.
+const version = (file) => {
+  try { return createHash('sha256').update(readFileSync(path.join(ROOT, 'site', file))).digest('hex').slice(0, 10); } catch { return 'dev'; }
+};
+
 export function renderPage(data) {
   const now = new Date(data.generatedAt).getTime();
   const date = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(now);
@@ -121,7 +127,7 @@ export function renderPage(data) {
 <link rel="canonical" href="${PAGES}">
 <meta property="og:title" content="Awesome Agent Identity">
 <meta property="og:description" content="Who is your AI agent? Standards, a live IETF tracker, open-source tools and platforms for agent and non-human identity.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=${version('style.css')}">
 <script type="application/ld+json">${datasetJsonLd(data)}</script>
 </head>
 <body>
@@ -190,7 +196,7 @@ export function renderPage(data) {
 <footer class="wrap foot">
   <p>Maintained by <a href="https://www.alekseialeinikov.com">Aleksei Aleinikov</a>. Built from <a href="${REPO}">the list on GitHub</a> and <a href="entries.json">its dataset</a> (MIT license); draft status from the <a href="https://datatracker.ietf.org/">IETF Datatracker</a>. Commercial entries are listed alphabetically, without endorsement. This page registers WebMCP tools for AI agents: <code>search_agent_identity</code> and <code>list_draft_standards</code>. More lists: <a href="https://lf3551.github.io/awesome-webmcp-sites/">Awesome WebMCP Sites</a>, <a href="https://lf3551.github.io/awesome-wireguard/">Awesome WireGuard</a>, <a href="https://lf3551.github.io/awesome-gcp/">Awesome GCP</a>.</p>
 </footer>
-<script src="app.js" defer></script>
+<script src="app.js?v=${version('app.js')}" defer></script>
 </body>
 </html>
 `;
