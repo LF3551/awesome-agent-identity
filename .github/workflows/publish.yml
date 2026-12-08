@@ -1,0 +1,61 @@
+name: Publish
+
+# Builds entries.json (GitHub data for repositories, IETF Datatracker status for drafts) and publishes it with the searchable
+# list on GitHub Pages. Runs weekly, after every change to the list (also started by the entry
+# check after an automatic merge), and on demand.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  push:
+    branches: [main]
+    paths: [README.md, site/**, .github/scripts/**, .github/workflows/publish.yml]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - id: data
+        run: node .github/scripts/build-data.mjs entries.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: node .github/scripts/build-site.mjs entries.json
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+      # Drafts that became RFCs or died, and archived repositories: the weekly run reports them.
+      - name: Open an issue for entries that need an update
+        if: github.event_name == 'schedule' && steps.data.outputs.attention != '0'
+        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6.0.0
+        with:
+          title: Entries that need an update
+          content-filepath: ./attention.md
+          labels: maintenance
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

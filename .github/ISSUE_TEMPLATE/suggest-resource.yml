@@ -1,0 +1,26 @@
+name: Suggest a resource
+description: Suggest a standard, tool, platform or guide for the list
+labels: [suggestion]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it does
+      description: One or two neutral sentences.
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Affiliation
+      options:
+        - I am not affiliated with it
+        - I wrote it or work for the vendor
+    validations:
+      required: true
