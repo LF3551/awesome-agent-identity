@@ -46,3 +46,4 @@ A dead link, a draft that became an RFC, a project that was abandoned or a wrong
 ## Checks
 
 Pull requests run [awesome-lint](https://github.com/sindresorhus/awesome-lint), a link checker and the entry check. You can run the linter locally with `npx awesome-lint`.
+
