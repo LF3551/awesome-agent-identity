@@ -108,7 +108,20 @@ const version = (file) => {
   try { return createHash('sha256').update(readFileSync(path.join(ROOT, 'site', file))).digest('hex').slice(0, 10); } catch { return 'dev'; }
 };
 
-export function renderPage(data) {
+// The star count is read once at build time; without it the button just has no number.
+export async function fetchStars(repoUrl, token = process.env.GITHUB_TOKEN) {
+  try {
+    const api = repoUrl.replace('https://github.com/', 'https://api.github.com/repos/');
+    const res = await fetch(api, { headers: { accept: 'application/vnd.github+json', ...(token ? { authorization: `Bearer ${token}` } : {}) } });
+    if (!res.ok) return null;
+    const count = (await res.json()).stargazers_count;
+    return Number.isInteger(count) ? count : null;
+  } catch {
+    return null;
+  }
+}
+
+export function renderPage(data, { stars = null } = {}) {
   const now = new Date(data.generatedAt).getTime();
   const date = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(now);
   const start = data.entries.filter((e) => e.section === 'Start here');
@@ -144,7 +157,7 @@ export function renderPage(data) {
       <div><dt>Data from</dt><dd><time datetime="${esc(data.generatedAt)}">${date}</time></dd></div>
     </dl>
     <p class="actions">
-      <a class="button" href="${REPO}">Star the list on GitHub</a>
+      <a class="button" href="${REPO}">Star the list on GitHub${Number.isInteger(stars) ? ` · ★ ${stars.toLocaleString('en-US')}` : ''}</a>
       <a class="button is-quiet" href="entries.json" download>Download entries.json</a>
       <a class="button is-quiet" href="${REPO}/blob/main/CONTRIBUTING.md">Add a resource</a>
     </p>
@@ -193,6 +206,14 @@ export function renderPage(data) {
   <section class="group is-flat" hidden id="flat"><h2>All entries</h2><ul class="entries"></ul></section>
 </main>
 
+<section class="wrap cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Found something useful?</h2>
+  <p>A star on GitHub helps other people find this list. New entries and fixes are welcome too.</p>
+  <p class="actions">
+    <a class="button" href="${REPO}">Star on GitHub</a>
+    <a class="button is-quiet" href="${REPO}/blob/main/CONTRIBUTING.md">Add an entry</a>
+  </p>
+</section>
 <footer class="wrap foot">
   <p>Maintained by <a href="https://www.alekseialeinikov.com">Aleksei Aleinikov</a>. Built from <a href="${REPO}">the list on GitHub</a> and <a href="entries.json">its dataset</a> (MIT license); draft status from the <a href="https://datatracker.ietf.org/">IETF Datatracker</a>. Commercial entries are listed alphabetically, without endorsement. This page registers WebMCP tools for AI agents: <code>search_agent_identity</code> and <code>list_draft_standards</code>. More lists: <a href="https://lf3551.github.io/awesome-webmcp-sites/">Awesome WebMCP Sites</a>, <a href="https://lf3551.github.io/awesome-wireguard/">Awesome WireGuard</a>, <a href="https://lf3551.github.io/awesome-gcp/">Awesome GCP</a>.</p>
 </footer>
@@ -205,7 +226,7 @@ export function renderPage(data) {
 if (process.argv[1] && process.argv[1].endsWith('build-site.mjs')) {
   const data = JSON.parse(readFileSync(process.argv[2] || 'entries.json', 'utf8'));
   mkdirSync(OUT, { recursive: true });
-  writeFileSync(path.join(OUT, 'index.html'), renderPage(data));
+  writeFileSync(path.join(OUT, 'index.html'), renderPage(data, { stars: await fetchStars(REPO) }));
   writeFileSync(path.join(OUT, 'entries.json'), `${JSON.stringify(data, null, 2)}\n`);
   writeFileSync(path.join(OUT, 'sitemap.xml'), sitemapXml(data));
   for (const file of ['app.js', 'style.css']) copyFileSync(path.join(ROOT, 'site', file), path.join(OUT, file));
