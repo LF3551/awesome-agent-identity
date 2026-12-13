@@ -160,6 +160,7 @@ Commercial platforms with features built for agents and MCP. Listed alphabetical
 - [Arcade](https://www.arcade.dev/) - MCP gateway with authorization, integrations and run-time policies.
 - [Auth0 for AI Agents](https://auth0.com/ai) - Authentication, user consent and token management for AI agents.
 - [Descope](https://www.descope.com/) - Identity platform for customers, partners, AI agents and MCP servers.
+- [DEUSPROOF](https://deusproof.com/) - Open registry that gives AI agents a did:key identity proven by challenge-response, with RFC 3161 timestamps and a witness-cosigned log.
 - [Keycard](https://www.keycard.ai/) - Runtime authorization that gives each agent its own identity and policy-bound access.
 - [Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/) - Identities, access control and governance for AI agents in Microsoft Entra.
 - [Scalekit](https://www.scalekit.com/) - Agent integrations and an MCP gateway with per-user OAuth, scoped tool calls and audit logs.
