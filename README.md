@@ -70,6 +70,7 @@ The searchable list registers a WebMCP tool, `search_agent_identity`, so AI agen
 
 IETF drafts that will shape agent and workload identity. The searchable list shows each one's current revision and status, refreshed weekly from the IETF Datatracker.
 
+- [Agent Authorization Envelope (AAE)](https://datatracker.ietf.org/doc/draft-kroehl-agentic-trust-aae/) - A W3C Verifiable Credential that states what an AI agent may do on a principal's behalf, with blocks for the mandate, its constraints and its validity.
 - [OAuth 2.0 Attestation-Based Client Authentication](https://datatracker.ietf.org/doc/draft-ietf-oauth-attestation-based-client-auth/) - Client authentication backed by an attestation of the client instance.
 - [OAuth 2.1](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/) - Consolidates OAuth 2.0 and its security best practices into one specification.
 - [OAuth Client ID Metadata Document](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/) - A URL as client ID, pointing to the client's metadata; MCP uses it as an alternative to dynamic registration.
