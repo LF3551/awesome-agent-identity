@@ -129,6 +129,7 @@ Deciding what an identity may do, at run time.
 - [Open Policy Agent](https://github.com/open-policy-agent/opa) - General-purpose policy engine with the Rego language.
 - [OpenFGA](https://github.com/openfga/openfga) - Relationship-based authorization engine inspired by Google Zanzibar.
 - [SpiceDB](https://github.com/authzed/spicedb) - Database for fine-grained, relationship-based permissions, inspired by Google Zanzibar.
+- [Tessera](https://github.com/lexagor/tessera) - Enforces per-action policies for AI agents, mints scoped credentials, and records EIP-712 signed action receipts that verify offline.
 
 ## OAuth and identity providers
 
