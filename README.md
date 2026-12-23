@@ -53,6 +53,7 @@ The searchable list registers a WebMCP tool, `search_agent_identity`, so AI agen
 - [A2A Protocol](https://a2a-protocol.org/latest/specification/) - Agent2Agent protocol specification, including how agents declare and use authentication schemes.
 - [MCP Authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization) - How Model Context Protocol clients obtain OAuth tokens for MCP servers.
 - [RFC 10070: JWT Client Authentication Updates](https://www.rfc-editor.org/rfc/rfc10070) - Updates RFC 7523 for JWT client authentication and assertion-based grants.
+- [RFC 10092: OAuth Identity and Authorization Chaining Across Domains](https://www.rfc-editor.org/rfc/rfc10092) - Keeps identity and authorization when a call crosses trust domains.
 - [RFC 7523: JWT Profile for OAuth 2.0](https://www.rfc-editor.org/rfc/rfc7523) - JSON Web Tokens as authorization grants and for client authentication.
 - [RFC 7591: Dynamic Client Registration](https://www.rfc-editor.org/rfc/rfc7591) - Lets clients, such as agents, register with an authorization server at run time.
 - [RFC 8414: Authorization Server Metadata](https://www.rfc-editor.org/rfc/rfc8414) - Discovery of an OAuth authorization server's endpoints and capabilities.
@@ -74,7 +75,6 @@ IETF drafts that will shape agent and workload identity. The searchable list sho
 - [OAuth 2.0 Attestation-Based Client Authentication](https://datatracker.ietf.org/doc/draft-ietf-oauth-attestation-based-client-auth/) - Client authentication backed by an attestation of the client instance.
 - [OAuth 2.1](https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/) - Consolidates OAuth 2.0 and its security best practices into one specification.
 - [OAuth Client ID Metadata Document](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/) - A URL as client ID, pointing to the client's metadata; MCP uses it as an alternative to dynamic registration.
-- [OAuth Identity and Authorization Chaining Across Domains](https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/) - Keeps identity and authorization when a call crosses trust domains.
 - [Token Status List](https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/) - Compact lists for checking whether issued tokens and credentials are revoked.
 - [Transaction Tokens](https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/) - Short-lived tokens that carry user and workload context through a chain of internal calls.
 - [WIMSE Architecture](https://datatracker.ietf.org/doc/draft-ietf-wimse-arch/) - Architecture for workload identity across multiple systems.
