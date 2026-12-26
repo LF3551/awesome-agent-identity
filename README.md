@@ -159,6 +159,7 @@ Open-source projects that let agents call third-party APIs with per-user OAuth i
 Commercial platforms with features built for agents and MCP. Listed alphabetically; no endorsement.
 
 - [Aembit](https://aembit.io/) - Runtime access control for AI agents and workloads that keeps downstream credentials out of the agent.
+- [Agentel](https://github.com/agentel-tech/agentel-connection-kit) - TypeScript SDK for registering persistent agent identities and managing relationships between agents on the Agentel network.
 - [Arcade](https://www.arcade.dev/) - MCP gateway with authorization, integrations and run-time policies.
 - [Auth0 for AI Agents](https://auth0.com/ai) - Authentication, user consent and token management for AI agents.
 - [Descope](https://www.descope.com/) - Identity platform for customers, partners, AI agents and MCP servers.
