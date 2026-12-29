@@ -186,6 +186,7 @@ Commercial platforms that discover, govern and protect service accounts, keys, t
 
 - [Best Practices for Workload Identity Federation](https://cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation) - Google Cloud's guidance on attribute conditions, mapping and pool design.
 - [Building Workload Identity Federation for AI Agents on Kubernetes](https://webofmike.com/workload-identity-federation-agents/) - How an agent pod trades a Kubernetes service account token for a resource-scoped credential, with no shared secret or long-lived key.
+- [How to Retire an AI Agent](https://sundown.sairintechnology.com/how-to-retire-an-ai-agent.html) - Worked example of removing an agent's keys, service account and schedules when a live agent shares them, with read-only commands for AWS, Google Cloud, Microsoft Graph and Kubernetes.
 - [LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) - OWASP on agents with more functions, permissions or autonomy than they need.
 - [MCP Server Security Best Practices](https://www.alekseialeinikov.com/en/blog/topics/security/mcp-server-security-best-practices-oauth-2026) - Audit of public MCP endpoints with authentication and OAuth guidance; written by this list's maintainer.
 - [State of Secrets Sprawl](https://www.gitguardian.com/state-of-secrets-sprawl-report-2025) - Yearly measurement of secrets leaked on GitHub and how long they stay valid.
